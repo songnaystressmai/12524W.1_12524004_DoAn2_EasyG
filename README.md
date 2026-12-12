@@ -11,8 +11,8 @@ Nếu dùng VS Code, có thể mở bằng tiện ích *Live Server* cho tiện.
 ## Tài khoản dùng thử
 | Vai trò | Tên đăng nhập | Mật khẩu |
 |---|---|---|
-| Admin | `admin` | `admin123` |
-| Người dùng | `user` | `user123` |
+| Admin | `admin` | `123` |
+| Người dùng | `user` | `123` |
 | Người dùng | `quanganh`, `kien`, `andoan` | `123456` |
 
 ## Cấu trúc thư mục
