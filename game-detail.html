@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chi tiết game – EasyG</title>
+  <meta name="description" content="Xem mô tả, cấu hình, hình ảnh, điểm đánh giá và review của game trên EasyG.">
+  <meta name="theme-color" content="#e60012">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e60012'/%3E%3Ctext x='32' y='47' font-family='Arial Black,sans-serif' font-size='42' font-weight='900' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- CSS – nạp theo thứ tự, file sau ghi đè file trước:
+       base (biến màu, reset) → layout (header/footer) → components (nút, thẻ, form) → pages (từng trang) → responsive (điện thoại/tablet) -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <!-- Đánh dấu trình duyệt có JavaScript (để bật hiệu ứng hiện dần khi cuộn – xem .js .reveal trong base.css) -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<!-- TRANG CHI TIẾT GAME (game-detail.html?id=G001). Toàn bộ nội dung do assets/js/game-detail.js dựng vào #detailRoot. data-page="games" để menu tô mục Games -->
+<body data-page="games">
+  <!-- HEADER (logo + menu + đăng nhập): KHÔNG viết tay ở đây – assets/js/components.js tự chèn vào thẻ này -->
+  <div id="app-header"></div>
+  <!-- Vùng nội dung: JS dựng banner, mô tả, cấu hình, hình ảnh, đánh giá vào #detailRoot -->
+  <main id="main"><div id="detailRoot"></div></main>
+  <!-- FOOTER: assets/js/components.js tự chèn vào thẻ này. Sửa nội dung footer trong hàm footerHtml của components.js -->
+  <div id="app-footer"></div>
+  <!-- JAVASCRIPT – THỨ TỰ NẠP RẤT QUAN TRỌNG (file sau dùng file trước):
+       data (dữ liệu mẫu) → storage (lưu trữ) → auth (đăng nhập) → ui (tiện ích) → components (header/footer) → file riêng của trang -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/components.js"></script>
+  <!-- Xử lý nút ĐẶT TRƯỚC game (phải nạp sau components.js) -->
+  <script src="assets/js/preorder.js"></script>
+  <!-- Script riêng của trang CHI TIẾT GAME -->
+  <script src="assets/js/game-detail.js"></script>
+</body>
+</html>

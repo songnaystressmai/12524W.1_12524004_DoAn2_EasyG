@@ -1,0 +1,1239 @@
+/* ==========================================================
+  COMPONENTS.CSS – CÁC THÀNH PHẦN DÙNG LẠI
+  Chứa: nút (.btn), nhãn (.pill), ô nhập/form, vòng điểm (.score), thẻ game, thẻ hãng, thẻ review,
+  trạng thái trống, thông báo nổi (toast), popup (modal), phân trang, hỏi đáp (faq),
+  và (ở CUỐI FILE) nút ĐẶT TRƯỚC, hàng nút, cảnh báo LocalStorage.
+  KHI MUỐN: đổi kiểu nút, thẻ game, form… → sửa ở đây, thay đổi áp dụng cho MỌI trang.
+   ========================================================== */
+
+/* ---------- Nút ---------- */
+
+/*
+ * NÚT BẤM dùng khắp website. Màu nền/chữ/cạnh dưới lấy từ 3 biến cục bộ --bg, --fg, --edge (đổi
+ * bằng các biến thể bên dưới).
+ * Hiệu ứng: nổi lên khi rê chuột, ấn xuống khi bấm, vệt sáng quét qua (.btn::after).
+ */
+.btn {
+  --bg: var(--red);
+  --fg: #fff;
+  --edge: var(--red-d);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .8rem 1.6rem;
+  border-radius: 999px;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 6px 0 var(--edge), 0 16px 26px rgba(22, 22, 29, .16);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), background .2s;
+}
+
+/* Vệt sáng trắng chéo, chỉ chạy khi rê chuột (animation: shine). */
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  left: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+}
+
+/* Rê chuột: nút nhích lên 3px, bóng dài hơn. */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 var(--edge), 0 20px 30px rgba(22, 22, 29, .2);
+}
+
+/* Kích hoạt vệt sáng quét qua nút. */
+.btn:hover::after {
+  animation: shine .7s var(--ease);
+}
+
+/* Đang bấm: nút lún xuống 5px như nút vật lý. */
+.btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--edge), 0 4px 10px rgba(22, 22, 29, .2);
+}
+
+/* Nút bị vô hiệu hóa: mờ đi, không bấm được. */
+.btn[disabled] {
+  opacity: .55;
+  pointer-events: none;
+}
+
+/* Icon bên trong nút. */
+.btn .icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* Nút ĐỎ (hành động chính: Đăng nhập, Gửi, Lưu…). */
+.btn-primary {
+  --bg: var(--red);
+  --fg: #fff;
+  --edge: var(--red-d);
+}
+
+/* Nút TRẮNG chữ đỏ (dùng trên nền đỏ). */
+.btn-white {
+  --bg: #fff;
+  --fg: var(--red);
+  --edge: #d9d9e2;
+}
+
+/* Nút VÀNG (nhấn mạnh trên nền đỏ, ví dụ "Khám phá games"). */
+.btn-yellow {
+  --bg: var(--yellow);
+  --fg: var(--ink);
+  --edge: var(--yellow-d);
+}
+
+/* Nút ĐEN (Đăng xuất, Khôi phục dữ liệu…). */
+.btn-dark {
+  --bg: var(--ink);
+  --fg: #fff;
+  --edge: #000;
+}
+
+/* Nút đỏ đậm cho thao tác nguy hiểm (Xóa). */
+.btn-danger {
+  --bg: #d6000f;
+  --fg: #fff;
+  --edge: #8c0009;
+}
+
+/* Nút xám nhạt (Hủy, Xóa lọc…). */
+.btn-ghost {
+  --bg: var(--bg-soft);
+  --fg: var(--ink);
+  --edge: #d9d9e2;
+}
+
+/* Nút VIỀN TRẮNG trong suốt (trên nền đỏ). Rê chuột: đầy trắng. */
+.btn-outline-light {
+  --bg: transparent;
+  --fg: #fff;
+  --edge: rgba(0, 0, 0, .25);
+  box-shadow: inset 0 0 0 3px #fff, 0 6px 0 var(--edge);
+}
+
+/* Rê chuột nút viền trắng: nền trắng, chữ đỏ. */
+.btn-outline-light:hover {
+  --bg: #fff;
+  --fg: var(--red);
+}
+
+/* Nút NHỎ (thêm class này cạnh .btn). */
+.btn-sm {
+  padding: .5rem 1.05rem;
+  font-size: .98rem;
+  box-shadow: 0 4px 0 var(--edge), 0 10px 16px rgba(22, 22, 29, .14);
+}
+
+/* Bóng khi rê chuột của nút nhỏ. */
+.btn-sm:hover {
+  box-shadow: 0 6px 0 var(--edge), 0 14px 20px rgba(22, 22, 29, .18);
+}
+
+/* Nút rộng 100% khung chứa. */
+.btn-block {
+  width: 100%;
+}
+
+/*
+ * NHÃN NHỎ bo tròn (số lượng game, vai trò…). Mặc định đỏ nhạt; có biến thể --blue, --green,
+ * --yellow, --dark.
+ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .22rem .8rem;
+  border-radius: 999px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-weight: 800;
+  font-size: .85rem;
+}
+
+/* Nhãn xanh dương nhạt. */
+.pill--blue {
+  background: #dff4fc;
+  color: #006e99;
+}
+
+/* Nhãn xanh lá nhạt. */
+.pill--green {
+  background: #dcf6e8;
+  color: #007a3d;
+}
+
+/* Nhãn vàng nhạt. */
+.pill--yellow {
+  background: #fff4bf;
+  color: #7a5d00;
+}
+
+/* Nhãn đen. */
+.pill--dark {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- Biểu mẫu ---------- */
+
+/* MỘT TRƯỜNG FORM: nhãn (label) + ô nhập + dòng lỗi, xếp dọc. */
+.field {
+  display: grid;
+  gap: .4rem;
+}
+
+/* Nhãn của ô nhập (chữ đậm nhỏ). */
+.field > label,
+.field-label {
+  font-weight: 800;
+  font-size: .93rem;
+}
+
+/* Dấu * đỏ báo trường bắt buộc. */
+.field > label .req {
+  color: var(--red);
+}
+
+/*
+ * Ô NHẬP / Ô CHỌN / Ô NHẬP NHIỀU DÒNG: nền trắng, viền xám dày, bo góc. Đổi viền khi rê
+ * chuột/focus (bên dưới).
+ */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: .78rem 1rem;
+  background: #fff;
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+/* Ô nhập nhiều dòng: kéo giãn được theo chiều dọc, cao tối thiểu 120px. */
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.55;
+}
+
+/* Màu chữ gợi ý (placeholder) mờ. */
+.input::placeholder,
+.textarea::placeholder {
+  color: #a9a9b6;
+}
+
+/* Rê chuột: viền đậm hơn một chút. */
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: #d3d3de;
+}
+
+/* Đang nhập: viền đỏ + quầng đỏ nhạt xung quanh. */
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: 0;
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(230, 0, 18, .14);
+}
+
+/* Ô chọn (dropdown): bỏ mũi tên mặc định và vẽ mũi tên đỏ riêng bằng ảnh SVG nhúng. */
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.6rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e60012' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .9rem center;
+  background-size: 18px;
+}
+
+/* Trường bị LỖI (JS thêm class has-error): viền đỏ + nền hồng nhạt. */
+.field.has-error .input,
+.field.has-error .select,
+.field.has-error .textarea {
+  border-color: var(--red);
+  background: #fff8f8;
+}
+
+/* Dòng chữ báo lỗi dưới ô nhập: ẩn mặc định. */
+.field-error {
+  color: var(--red);
+  font-size: .86rem;
+  font-weight: 700;
+  min-height: 0;
+  display: none;
+}
+
+/* Khi có lỗi thì hiện dòng báo lỗi (kèm hiệu ứng popIn). */
+.field.has-error .field-error {
+  display: block;
+  animation: popIn .25s var(--ease);
+}
+
+/* Dòng gợi ý nhỏ màu mờ dưới ô nhập. */
+.field-hint {
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+/* Ô nhập có icon bên trong (kính lúp, người dùng, khóa…). */
+.input-icon {
+  position: relative;
+}
+
+/* Icon nằm bên trái ô nhập. */
+.input-icon > .icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Chừa chỗ bên trái cho icon. */
+.input-icon .input {
+  padding-left: 2.8rem;
+}
+
+/* Nút con mắt hiện/ẩn mật khẩu (trang đăng nhập). */
+.input-icon .toggle-eye {
+  position: absolute;
+  right: .5rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+/* Rê chuột nút con mắt. */
+.input-icon .toggle-eye:hover {
+  background: var(--bg-soft);
+  color: var(--red);
+}
+
+/* Lưới form 2 cột (về 1 cột ở điện thoại). Ô có class "full" chiếm cả hàng. */
+.form-grid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Ô chiếm trọn chiều ngang lưới. */
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+/* HỘP THÔNG BÁO trong trang (vàng mặc định). Biến thể: --error (đỏ), --info (xanh). */
+.alert {
+  display: flex;
+  gap: .7rem;
+  align-items: flex-start;
+  padding: .85rem 1rem;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: .95rem;
+  background: #fff3cc;
+  color: #6b5200;
+  border: 2px solid #ffe38a;
+}
+
+/* Thông báo lỗi (đỏ). */
+.alert--error {
+  background: #ffe9eb;
+  color: #a0000d;
+  border-color: #ffc2c8;
+}
+
+/* Thông báo thông tin (xanh). */
+.alert--info {
+  background: #e2f5fd;
+  color: #00587a;
+  border-color: #b6e5f7;
+}
+
+/* Icon đầu hộp thông báo. */
+.alert .icon {
+  margin-top: .2rem;
+}
+
+/* ---------- Điểm số (vòng tròn) ---------- */
+
+/*
+ * VÒNG TRÒN ĐIỂM SỐ: vòng đỏ tô theo % điểm (biến --p do JS tính = điểm × 10), số điểm ở giữa. Đổi
+ * cỡ bằng --size.
+ */
+.score {
+  --size: 54px;
+  position: relative;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--red) calc(var(--p) * 1%), #f3dcdf 0);
+  font-family: var(--f-display);
+  box-shadow: 0 6px 14px rgba(22, 22, 29, .22);
+}
+
+/* Hình tròn trắng che phần giữa để chỉ còn lại viền vòng điểm. */
+.score::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--size) * .11);
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Con số điểm ở giữa vòng tròn. */
+.score b {
+  position: relative;
+  font-size: calc(var(--size) * .34);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* Vòng điểm nhỏ (trong thẻ review, bảng admin). */
+.score--sm {
+  --size: 46px;
+  box-shadow: none;
+}
+
+/* Cỡ số của vòng điểm nhỏ. */
+.score--sm b {
+  font-size: calc(var(--size) * .3);
+}
+
+/* Vòng điểm lớn (trang chi tiết game). */
+.score--lg {
+  --size: 120px;
+}
+
+/* ---------- Thẻ game ---------- */
+
+/*
+ * THẺ GAME (danh sách games, trang chủ…). HTML tạo bởi ui.js → gameCard().
+ * Có hiệu ứng nghiêng 3D theo chuột (biến --rx, --ry do JS gán) và nổi lên khi rê chuột.
+ */
+.game-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm), 0 0 0 3px transparent;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  will-change: transform;
+}
+
+/* Rê chuột: viền đỏ 3px, bóng lớn hơn, thẻ nhích lên 8px. */
+.game-card:hover {
+  box-shadow: var(--sh-md), 0 0 0 3px var(--red);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px);
+}
+
+/* Khung ảnh bìa tỉ lệ 4:5. Muốn ảnh bìa dạng ngang: đổi aspect-ratio (ví dụ 16 / 10). */
+.game-card__cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+/* Khung ảnh (.ph) bên trong, phóng nhẹ khi rê chuột. */
+.game-card__ph {
+  position: absolute;
+  inset: 0;
+  transition: transform .6s var(--ease);
+}
+
+/* Ảnh phóng to + xoay rất nhẹ khi rê chuột vào thẻ. */
+.game-card:hover .game-card__ph {
+  transform: scale(1.08) rotate(.6deg);
+}
+
+/* Lớp tối dần ở đáy ảnh để nhãn thể loại dễ đọc. */
+.game-card__cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  z-index: 2;
+  background: linear-gradient(transparent, rgba(22, 22, 29, .55));
+  pointer-events: none;
+}
+
+/* Nhãn THỂ LOẠI vàng ở góc trái dưới ảnh bìa. */
+.game-card__genre {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 3;
+  max-width: calc(100% - 24px);
+  padding: .2rem .75rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: .8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 3px 0 var(--yellow-d);
+}
+
+/* Vòng điểm ở góc phải trên ảnh bìa. */
+.game-card__cover .score {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 3;
+  transition: transform .4s var(--bounce);
+}
+
+/* Vòng điểm xoay + phóng khi rê chuột vào thẻ. */
+.game-card:hover .score {
+  transform: rotate(-12deg) scale(1.12);
+}
+
+/* Phần chữ dưới ảnh: tên, hãng, ngày, số review. */
+.game-card__body {
+  padding: 1rem 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  flex: 1;
+}
+
+/* Tên game: tối đa 2 dòng, dài hơn thì cắt "…". */
+.game-card__title {
+  font-size: 1.22rem;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Rê chuột tên game: chữ đỏ. */
+.game-card__title a:hover {
+  color: var(--red);
+}
+
+/* Dòng tên hãng (kèm icon tòa nhà). */
+.game-card__dev {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: .92rem;
+  width: fit-content;
+}
+
+/* Rê chuột tên hãng: đỏ. */
+.game-card__dev:hover {
+  color: var(--red);
+}
+
+/* Hàng cuối thẻ: ngày phát hành + số review, ngăn cách bởi nét đứt. */
+.game-card__foot {
+  margin-top: auto;
+  padding-top: .7rem;
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  border-top: 2px dashed var(--line);
+  font-size: .85rem;
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+/* Mỗi mục trong hàng cuối (icon + chữ). */
+.game-card__foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+/* Icon nhỏ màu đỏ. */
+.game-card__foot .icon {
+  color: var(--red);
+  width: 1em;
+  height: 1em;
+}
+
+/* ---------- Thẻ nhà phát triển ---------- */
+
+/* THẺ NHÀ PHÁT TRIỂN (logo, tên, mô tả, số game). HTML tạo bởi ui.js → devCard(). */
+.dev-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  padding: 1.4rem;
+  text-align: center;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--r-lg);
+  border: 3px solid var(--line);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+}
+
+/* Rê chuột: viền đỏ, bóng đỏ, nhích lên. */
+.dev-card:hover {
+  border-color: var(--red);
+  box-shadow: var(--sh-red);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px);
+}
+
+/*
+ * Ô LOGO vuông bo góc, nghiêng nhẹ. Logo thật lấy từ trường Logo của hãng
+ * (assets/images/developers/…).
+ */
+.dev-card__logo {
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  transform: rotate(-5deg);
+  transition: transform .4s var(--bounce);
+  box-shadow: 0 6px 0 rgba(22, 22, 29, .12);
+}
+
+/* Cỡ chữ cái đầu khi chưa có logo. */
+.dev-card__logo::before {
+  font-size: 2.6rem;
+}
+
+/* Logo thật: object-fit: contain = hiện đủ logo, không cắt; nền trắng, có lề 12px. */
+.dev-card__logo img {
+  object-fit: contain;
+  background: #fff;
+  padding: 12px;
+}
+
+/* Logo xoay + phóng khi rê chuột. */
+.dev-card:hover .dev-card__logo {
+  transform: rotate(6deg) scale(1.1);
+}
+
+/* Tên hãng. */
+.dev-card__name {
+  font-size: 1.35rem;
+}
+
+/* Mô tả ngắn của hãng (đã cắt bớt bằng JS). */
+.dev-card__desc {
+  color: var(--ink-2);
+  font-size: .94rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Hàng cuối thẻ: số game + "Xem hãng". */
+.dev-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  width: 100%;
+  padding-top: .8rem;
+  border-top: 2px dashed var(--line);
+}
+
+/* Liên kết "Xem hãng ➜" màu đỏ. */
+.dev-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-weight: 800;
+  color: var(--red);
+}
+
+/* Mũi tên của liên kết. */
+.dev-card__link .icon {
+  transition: transform .25s var(--bounce);
+}
+
+/* Mũi tên trượt sang phải khi rê chuột vào thẻ. */
+.dev-card:hover .dev-card__link .icon {
+  transform: translateX(5px);
+}
+
+/* ---------- Thẻ review ---------- */
+
+/*
+ * THẺ REVIEW (bong bóng thoại): người viết, điểm, tiêu đề, nội dung. HTML tạo bởi ui.js →
+ * reviewCard().
+ */
+.review-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  padding: 1.35rem 1.4rem 1.4rem;
+  background: #fff;
+  border-radius: 26px 26px 26px 6px;
+  border: 3px solid var(--line);
+  box-shadow: var(--sh-sm);
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+
+/* Rê chuột: nổi lên, viền đỏ. */
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sh-md);
+  border-color: var(--red);
+}
+
+/* Hàng đầu thẻ: avatar + tên + ngày + vòng điểm. */
+.review-card__head {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+
+/* Cột tên + ngày. */
+.review-card__head > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  line-height: 1.25;
+}
+
+/* Ngày đăng, màu mờ. */
+.review-card__head small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Nhãn tên game (hiện ở trang chủ, mục "Review mới nhất"). */
+.review-card__game {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  width: fit-content;
+  font-weight: 800;
+  font-size: .9rem;
+  color: var(--red);
+  background: var(--red-soft);
+  padding: .15rem .7rem;
+  border-radius: 999px;
+}
+
+/* Tiêu đề review. */
+.review-card h4 {
+  font-size: 1.2rem;
+}
+
+/* Nội dung review (tự xuống dòng khi có chữ quá dài). */
+.review-card p {
+  color: var(--ink-2);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Trạng thái trống ---------- */
+
+/* TRẠNG THÁI TRỐNG ("Không tìm thấy game…"): hiện khi danh sách không có dữ liệu. */
+.empty {
+  text-align: center;
+  padding: clamp(40px, 8vw, 80px) 1rem;
+  grid-column: 1 / -1;
+}
+
+/* Ba chấm tròn nhảy múa phía trên. */
+.empty__art {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1.4rem;
+}
+
+/* Một chấm tròn. */
+.empty__art span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  animation: float 2.2s ease-in-out infinite;
+}
+
+/* Chấm đỏ. */
+.empty__art span:nth-child(1) {
+  background: var(--red);
+}
+
+/* Chấm vàng. */
+.empty__art span:nth-child(2) {
+  background: var(--yellow);
+  animation-delay: -.4s;
+}
+
+/* Chấm xanh. */
+.empty__art span:nth-child(3) {
+  background: var(--blue);
+  animation-delay: -.8s;
+}
+
+/* Tiêu đề trạng thái trống. */
+.empty h3 {
+  font-size: 1.6rem;
+}
+
+/* Mô tả trạng thái trống. */
+.empty p {
+  color: var(--muted);
+  margin: .5rem auto 1.2rem;
+  max-width: 42ch;
+}
+
+/* ---------- Toast ---------- */
+
+/* KHUNG CHỨA THÔNG BÁO NỔI (toast) ở góc phải dưới màn hình. JS (ui.js → toast) tự tạo. */
+.toasts {
+  position: fixed;
+  z-index: 400;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  gap: 10px;
+  width: min(92vw, 380px);
+  pointer-events: none;
+}
+
+/*
+ * Một thông báo nổi: nền đen, trượt vào từ phải. Mặc định ẩn (opacity 0), có class "in" thì hiện.
+ */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .85rem 1.1rem;
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--sh-lg);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateX(40px) scale(.95);
+  transition: .4s var(--bounce);
+}
+
+/* Trạng thái đã hiện. */
+.toast.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Icon tròn bên trái thông báo (xanh dương = thông tin). */
+.toast .icon {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+}
+
+/* Thông báo thành công: icon xanh lá. */
+.toast--success .icon {
+  background: var(--green);
+}
+
+/* Thông báo lỗi: icon đỏ. */
+.toast--error .icon {
+  background: var(--red);
+}
+
+/* ---------- Modal ---------- */
+
+/*
+ * POPUP (hộp thoại) phủ toàn màn hình: dùng cho form thêm/sửa trong admin, xác nhận xóa. JS (ui.js
+ * → openModal) tạo ra.
+ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity .25s;
+}
+
+/* Popup đã hiện (mờ → rõ). */
+.modal.in {
+  opacity: 1;
+}
+
+/* Nền tối mờ phía sau popup; bấm vào để đóng. */
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 22, 29, .62);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/*
+ * Hộp trắng của popup: có viền đỏ trên cùng, bật nảy khi mở. Cao tối đa bằng màn hình, nội dung tự
+ * cuộn.
+ */
+.modal__box {
+  position: relative;
+  width: min(100%, 640px);
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: var(--sh-lg);
+  border-top: 8px solid var(--red);
+  transform: scale(.92) translateY(18px);
+  transition: transform .35s var(--bounce);
+}
+
+/* Hộp popup về đúng vị trí khi đã mở. */
+.modal.in .modal__box {
+  transform: none;
+}
+
+/* Popup nhỏ (hộp xác nhận). */
+.modal__box--sm {
+  width: min(100%, 440px);
+}
+
+/* Popup lớn (form thêm/sửa game). */
+.modal__box--lg {
+  width: min(100%, 820px);
+}
+
+/* Phần đầu popup: tiêu đề + nút đóng. */
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.3rem .6rem 1.6rem;
+}
+
+/* Tiêu đề popup. */
+.modal__head h3 {
+  font-size: 1.5rem;
+}
+
+/* Phần thân popup (cuộn được khi dài). */
+.modal__body {
+  padding: .6rem 1.6rem 1.4rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Phần chân popup: các nút Hủy / Lưu, căn phải. */
+.modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .8rem;
+  padding: 1rem 1.6rem 1.4rem;
+  border-top: 2px dashed var(--line);
+}
+
+/* Nội dung hộp xác nhận xóa: icon + câu hỏi. */
+.confirm {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+/* Ô icon cảnh báo đỏ nhạt. */
+.confirm__ic {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* Kích thước icon cảnh báo. */
+.confirm__ic .icon {
+  width: 28px;
+  height: 28px;
+}
+
+/* Câu hỏi xác nhận. */
+.confirm p {
+  padding-top: .25rem;
+  font-weight: 700;
+}
+
+/* ---------- Phân trang ---------- */
+
+/* PHÂN TRANG: hàng nút số trang (games, admin). */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+/* Một nút số trang / mũi tên. */
+.pagination button {
+  min-width: 46px;
+  height: 46px;
+  padding: 0 .8rem;
+  border-radius: 16px;
+  background: var(--bg-soft);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  transition: transform .2s var(--bounce), background .2s, color .2s;
+}
+
+/* Rê chuột nút trang (không áp dụng nút bị khóa). */
+.pagination button:hover:not([disabled]) {
+  background: var(--red-soft);
+  color: var(--red);
+  transform: translateY(-3px);
+}
+
+/* Trang ĐANG XEM: nền đỏ. */
+.pagination button.is-current {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--red-d);
+}
+
+/* Nút bị khóa (đang ở trang đầu/cuối). */
+.pagination button[disabled] {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* ---------- Hỏi đáp (accordion) ---------- */
+
+/* DANH SÁCH HỎI ĐÁP (accordion) dùng thẻ <details> của HTML nên không cần JavaScript. */
+.faq {
+  display: grid;
+  gap: .8rem;
+}
+
+/* Một câu hỏi. */
+.faq details {
+  background: #fff;
+  border: 3px solid var(--line);
+  border-radius: 20px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+/* Câu hỏi đang mở: viền đỏ. */
+.faq details[open] {
+  border-color: var(--red);
+  box-shadow: var(--sh-sm);
+}
+
+/* Dòng câu hỏi (bấm để mở/đóng). */
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.3rem;
+  cursor: pointer;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  list-style: none;
+}
+
+/* Ẩn tam giác mặc định của <summary> trên Safari/Chrome. */
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Dấu "+" tròn bên phải câu hỏi. */
+.faq summary::after {
+  content: "+";
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform .3s var(--bounce), background .2s;
+}
+
+/* Khi mở: dấu "+" xoay thành "×" và đổi đỏ. */
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+  background: var(--red);
+  color: #fff;
+}
+
+/* Nội dung câu trả lời. */
+.faq details p {
+  padding: 0 1.3rem 1.2rem;
+  color: var(--ink-2);
+}
+
+/* ==========================================================
+ * ĐẶT TRƯỚC GAME – các thành phần dùng ở nhiều trang
+ * (nút trên thẻ game, nút lớn ở trang chi tiết, hàng nút, cảnh báo LocalStorage)
+ ========================================================== */
+
+/* Thẻ game cần làm "mốc" để nút đặt trước định vị tuyệt đối bên trong nó. */
+.game-card {
+  position: relative;
+}
+
+/*
+ * NÚT ĐẶT TRƯỚC TRÒN trên thẻ game (góc trái trên ảnh bìa). HTML do ui.js → preorderBtn('icon') tạo.
+ * Chưa đặt: nền trắng, icon thẻ đánh dấu rỗng. Đã đặt (.is-on): nền đỏ, icon đặc.
+ */
+.preorder-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--red);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .18), 0 8px 16px rgba(22, 22, 29, .25);
+  transition: transform .25s var(--bounce), background .2s, color .2s;
+}
+
+/* Rê chuột: nút phóng to và nghiêng nhẹ. */
+.preorder-btn:hover {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+/* Đang bấm: nút lún xuống. */
+.preorder-btn:active {
+  transform: scale(.92);
+}
+
+/* Đã đặt trước: nền đỏ, icon trắng. */
+.preorder-btn.is-on {
+  background: var(--red);
+  color: #fff;
+}
+
+/* Kích thước icon trong nút tròn. */
+.preorder-btn .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/*
+ * NÚT ĐẶT TRƯỚC LỚN ở banner trang chi tiết game (.btn .btn-white có sẵn, đây chỉ chỉnh thêm).
+ * Đã đặt (.is-on) → đổi sang màu xanh lá để người dùng biết game đã nằm trong danh sách.
+ */
+.preorder-full.is-on {
+  --bg: var(--green);
+  --fg: #fff;
+  --edge: #007a3d;
+}
+
+/* HÀNG NÚT căn giữa, tự xuống dòng (dùng trong khối "trạng thái trống", hộp thông báo…). */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Con số nhỏ đỏ cạnh một mục menu (ví dụ số game trong "Danh sách đặt trước"). */
+.count-pill {
+  margin-left: auto;
+  min-width: 26px;
+  padding: .05rem .55rem;
+  border-radius: 99px;
+  background: var(--red);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/*
+ * DẢI CẢNH BÁO khi trình duyệt chặn LocalStorage (components.js tự chèn lên đầu trang).
+ * Khi đó dữ liệu không được lưu nên cần nói rõ cho người dùng.
+ */
+.storage-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  padding: .8rem var(--gutter);
+  background: #fff3cc;
+  color: #6b5200;
+  border-bottom: 3px solid var(--yellow-d);
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.storage-warning .icon {
+  margin-top: .2rem;
+}
+
+/* Dòng "Đã có tài khoản? Đăng nhập" / "Chưa có tài khoản? Đăng ký" cuối thẻ đăng nhập, đăng ký. */
+.auth__alt {
+  margin-top: 1.2rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.auth__alt a {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

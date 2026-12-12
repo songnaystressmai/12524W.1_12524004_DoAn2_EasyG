@@ -1,0 +1,427 @@
+/* ==========================================================
+  BASE.CSS – NỀN TẢNG
+  Chứa: biến màu/kích thước/font (:root), reset, kiểu chữ, khung ảnh dự phòng (.ph), các hoạt ảnh (@keyframes) và hiệu ứng hiện dần khi cuộn.
+  KHI MUỐN: đổi màu thương hiệu, bo góc, bóng đổ, font → sửa khối :root ngay bên dưới.
+  File này được nạp ĐẦU TIÊN ở mọi trang.
+   ========================================================== */
+
+/*
+ * BIẾN THIẾT KẾ (CSS variables) – nơi đổi màu, bo góc, bóng, font cho TOÀN website.
+ * Các file css khác lấy lại bằng var(--tên). Sửa ở đây là đổi đồng loạt mọi nơi.
+ */
+:root {
+  /* Màu thương hiệu: đỏ rực + các màu "nút bấm" tay cầm game */
+  /* Đỏ chủ đạo: nút chính, tiêu đề nhấn, nền hero. ĐỔI MÀU THƯƠNG HIỆU: sửa nhóm --red* */
+  --red: #e60012;
+  /* Đỏ đậm: bóng/cạnh dưới của nút đỏ, viền khi nhấn */
+  --red-d: #b3000e;
+  /* Đỏ rất đậm: cuối dải gradient (footer, banner) */
+  --red-dd: #7d000a;
+  /* Đỏ sáng: điểm sáng trong gradient */
+  --red-l: #ff4d5a;
+  /* Đỏ nhạt: nền chip, nền khi rê chuột */
+  --red-soft: #ffe9eb;
+  /* Màu chữ chính (gần đen) và viền đậm kiểu truyện tranh */
+  --ink: #16161d;
+  /* Màu chữ phụ (xám đậm) */
+  --ink-2: #44444f;
+  /* Màu chữ mờ: ghi chú, ngày tháng */
+  --muted: #7a7a88;
+  /* Màu đường kẻ, viền nhạt */
+  --line: #e9e9ef;
+  /* Nền trang */
+  --bg: #ffffff;
+  /* Nền xám nhạt xen kẽ giữa các section */
+  --bg-soft: #f6f6fa;
+  /* Vàng: nhãn, nút phụ, highlight */
+  --yellow: #ffd400;
+  /* Vàng đậm: bóng dưới của nút vàng */
+  --yellow-d: #e0b400;
+  /* Xanh dương: điểm nhấn thứ 2 */
+  --blue: #00a5e3;
+  /* Xanh lá: điểm nhấn thứ 3 */
+  --green: #00b25a;
+  /* Hồng: hình trang trí */
+  --pink: #ff6fb1;
+  /* Tím: điểm nhấn thứ 4 */
+  --purple: #7a5cff;
+  /* Bo góc rất lớn (khối to, cta) */
+  --r-xl: 32px;
+  /* Bo góc lớn (thẻ game, panel) */
+  --r-lg: 24px;
+  /* Bo góc vừa */
+  --r-md: 16px;
+  /* Bo góc nhỏ */
+  --r-sm: 10px;
+  /* Bóng đổ nhẹ */
+  --sh-sm: 0 4px 14px rgba(22, 22, 29, .08);
+  /* Bóng đổ vừa (khi rê chuột) */
+  --sh-md: 0 12px 32px rgba(22, 22, 29, .13);
+  /* Bóng đổ lớn (popup, menu) */
+  --sh-lg: 0 28px 60px rgba(22, 22, 29, .20);
+  /* Bóng đổ ánh đỏ (nhấn mạnh) */
+  --sh-red: 0 18px 40px rgba(230, 0, 18, .30);
+  /*
+   * Font tiêu đề (Baloo 2). Đổi font: sửa tên đầu tiên + link Google Fonts trong <head> các file
+   * .html
+   */
+  --f-display: "Baloo 2", "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+  /* Font nội dung (Nunito) */
+  --f-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* Lề hai bên của .container (tự co theo màn hình) */
+  --gutter: clamp(16px, 4vw, 36px);
+  /* Độ rộng tối đa của nội dung trên màn hình lớn */
+  --container: 1240px;
+  /* Chiều cao header (dùng để chừa chỗ khi cuộn tới #neo) */
+  --header-h: 76px;
+  /* Đường cong chuyển động mượt (dùng cho transition) */
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  /* Đường cong chuyển động nảy (hiệu ứng "bật" của nút, logo) */
+  --bounce: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/*
+ * RESET: bỏ margin/padding mặc định của trình duyệt; box-sizing: border-box để width đã gồm cả
+ * padding + viền (dễ tính layout).
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Cuộn mượt khi bấm link neo (#); scroll-padding-top chừa chỗ cho header dính.
+ * LƯU Ý QUAN TRỌNG: KHÔNG đặt overflow (hidden/clip/auto) cho thẻ html. Nếu đặt, thẻ body sẽ trở thành
+ * "khung cuộn" riêng và mọi thứ dùng position: sticky (header, thanh menu admin, thanh mục chi tiết game…)
+ * sẽ không còn dính theo màn hình. Việc chặn cuộn ngang đã làm ở thẻ body bên dưới.
+ */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+/*
+ * Nền trắng, màu chữ, font và cỡ chữ gốc (1rem = 16px) của cả trang.
+ * animation: pageIn → trang mờ dần hiện ra khi mở. Sửa cỡ chữ chung: đổi font-size.
+ */
+body {
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;   /* chặn trang bị cuộn ngang (trình duyệt cũ) */
+  overflow-x: clip;     /* như trên nhưng không biến body thành khung cuộn (trình duyệt mới) */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  animation: pageIn .6s var(--ease) both;
+}
+
+/* Khóa cuộn trang khi đang mở menu di động hoặc popup (JS thêm/bỏ class này). */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* Ảnh và icon không bao giờ rộng quá khung chứa; display: block để bỏ khe hở dưới ảnh. */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Link: bỏ gạch chân, lấy màu chữ của phần tử cha. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Ô nhập liệu và nút dùng cùng font/màu với phần còn lại của trang. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Nút: bỏ viền + nền mặc định, con trỏ hình bàn tay. */
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+/* Bỏ dấu chấm/số đầu dòng của danh sách. */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Mọi tiêu đề dùng font display, đậm 800, giãn dòng khít (1.1). */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--f-display);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+
+/* text-wrap: pretty → trình duyệt tự ngắt dòng đẹp hơn, tránh 1 chữ lẻ cuối dòng. */
+p {
+  text-wrap: pretty;
+}
+
+/* Màu khi bôi đen chữ (nền đỏ, chữ trắng). */
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+/*
+ * Viền xanh khi di chuyển bằng phím Tab. ĐỪNG xóa (giúp người dùng bàn phím biết đang ở đâu).
+ */
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Phần tử có thuộc tính hidden luôn bị ẩn, dù class khác đặt display. */
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * KHUNG NỘI DUNG căn giữa trang: rộng tối đa --container, lề hai bên --gutter. Gần như mọi section
+ * đều bọc nội dung bằng class này.
+ */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+/* Icon SVG tự co theo cỡ chữ xung quanh (1.15em), không bị bóp méo (flex: none). */
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+/* Ẩn chữ khỏi mắt thường nhưng trình đọc màn hình vẫn đọc được (dùng cho nhãn truy cập). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Placeholder khi chưa có ảnh ---------- */
+
+/*
+ * KHUNG ẢNH DỰ PHÒNG (placeholder): nếu chưa có ảnh (hoặc ảnh lỗi) sẽ hiện nền màu + chữ cái đầu
+ * tên.
+ * Màu lấy từ biến --h do JS tính theo tên game/hãng. Có ảnh thật thì ảnh (.ph img) phủ lên trên.
+ */
+.ph {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, hsl(var(--h) 85% 58%), hsl(calc(var(--h) + 38) 78% 40%));
+}
+
+/* Chữ cái đầu tên (lấy từ thuộc tính data-initial) hiện giữa khung. */
+.ph::before {
+  content: attr(data-initial);
+  font-family: var(--f-display);
+  font-weight: 800;
+  line-height: 1;
+  font-size: clamp(2.8rem, 9vw, 5.5rem);
+  color: rgba(255, 255, 255, .92);
+  text-shadow: 0 6px 0 rgba(0, 0, 0, .14);
+  z-index: 0;
+}
+
+/* Lớp chấm bi trang trí phủ lên nền màu. */
+.ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .35;
+  background-image: radial-gradient(rgba(255, 255, 255, .55) 1.5px, transparent 1.6px);
+  background-size: 18px 18px;
+}
+
+/* Ảnh thật phủ kín khung; object-fit: cover = cắt vừa khung, không bị méo. */
+.ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* ---------- Hoạt ảnh ---------- */
+
+/*
+ * HOẠT ẢNH – mỗi @keyframes là một chuyển động, gọi bằng thuộc tính animation ở chỗ khác.
+ * pageIn: mờ dần khi mở trang.
+ */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * float: nhấp nhô lên xuống (thẻ trong hero, hình trang trí). Dùng biến --rot để giữ góc nghiêng.
+ */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(var(--rot, 0deg));
+  }
+}
+
+/* floatSlow: trôi chậm kèm xoay nhẹ (các hình tròn/vuông nền). */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  50% {
+    transform: translate(10px, -22px) rotate(12deg);
+  }
+}
+
+/* spinSlow: xoay tròn chậm. */
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* marquee: chạy chữ ngang liên tục (dải vàng dưới hero). */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* popIn: phóng to nhẹ + hiện ra (popup, thông báo lỗi). */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(.85) translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* wiggle: lắc qua lại (nhãn "Review thật…" ở hero). */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+/* pulse: viền đỏ lan tỏa (dự phòng, ít dùng). */
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(230, 0, 18, .45);
+  }
+
+  50% {
+    box-shadow: 0 0 0 14px rgba(230, 0, 18, 0);
+  }
+}
+
+/* shine: vệt sáng quét ngang qua nút khi rê chuột. */
+@keyframes shine {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+
+  to {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+/* Hiệu ứng hiện dần khi cuộn (chỉ bật khi có JS) */
+
+/*
+ * HIỆU ỨNG HIỆN DẦN KHI CUỘN: phần tử có class "reveal" ban đầu mờ + lệch xuống 32px.
+ * Khi cuộn tới, ui.js (initReveal) thêm class "in" để nó hiện lên. Chỉ bật khi có JavaScript
+ * (class "js" trên <html>).
+ * Trễ lần lượt theo biến --d (ví dụ style="--d:80ms").
+ */
+.js .reveal {
+  opacity: 0;
+  translate: 0 32px;
+  transition: opacity .7s var(--ease), translate .7s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+/* Trạng thái đã hiện: rõ nét, về đúng vị trí. */
+.js .reveal.in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/*
+ * Người dùng bật "giảm chuyển động" trong hệ điều hành → tắt gần như mọi hoạt ảnh/chuyển động.
+ */
+@media (prefers-reduced-motion: reduce) {
+  /*
+   * RESET: bỏ margin/padding mặc định của trình duyệt; box-sizing: border-box để width đã gồm cả
+   * padding + viền (dễ tính layout).
+   */
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /*
+   * HIỆU ỨNG HIỆN DẦN KHI CUỘN: phần tử có class "reveal" ban đầu mờ + lệch xuống 32px.
+   * Khi cuộn tới, ui.js (initReveal) thêm class "in" để nó hiện lên. Chỉ bật khi có JavaScript
+   * (class "js" trên <html>).
+   * Trễ lần lượt theo biến --d (ví dụ style="--d:80ms").
+   */
+  .js .reveal {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

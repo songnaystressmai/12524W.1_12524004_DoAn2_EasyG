@@ -1,0 +1,906 @@
+/* ==========================================================
+  LAYOUT.CSS – BỐ CỤC CHUNG
+  Chứa: header + menu, menu di động (drawer), footer, banner đầu trang con (page-hero), sóng, khối section, lưới thẻ.
+  HTML của header/footer do assets/js/components.js tạo ra. (Phần bổ sung cho nút Đăng ký/menu người dùng nằm CUỐI FILE.)
+  KHI MUỐN: sửa thanh menu, chân trang, cách các khối xếp trên trang → sửa file này.
+   ========================================================== */
+
+/* ---------- Header ---------- */
+
+/*
+ * KHUNG BỌC HEADER (<div id="app-header"> trong các file .html, components.js chèn header vào đây).
+ * display: contents → khung này "biến mất" khỏi bố cục, nhờ vậy thẻ <header class="site-header"> bên trong
+ * dính (sticky) được theo toàn trang. Nếu bỏ dòng này, header sẽ KHÔNG còn dính khi cuộn xuống
+ * (vì sticky chỉ di chuyển được trong phạm vi khung cha, mà khung cha chỉ cao bằng header).
+ */
+#app-header {
+  display: contents;
+}
+
+/*
+ * HEADER (thanh trên cùng, dính khi cuộn). Nền trắng hơi trong suốt + làm mờ nền phía sau; viền đỏ
+ * dày 6px trên cùng.
+ * HTML được tạo bởi components.js (hàm headerHtml). Sửa chiều cao: .header-inner.
+ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, .94);
+  -webkit-backdrop-filter: saturate(1.5) blur(12px);
+  backdrop-filter: saturate(1.5) blur(12px);
+  border-top: 6px solid var(--red);
+  transition: box-shadow .3s;
+}
+
+/* Khi cuộn xuống > 8px, JS thêm class này → header có bóng đổ. */
+.site-header.is-scrolled {
+  box-shadow: 0 10px 30px rgba(22, 22, 29, .12);
+}
+
+/*
+ * Hàng ngang trong header: logo – menu – nút. Muốn header cao/thấp hơn: sửa height (và --header-h
+ * trong base.css).
+ */
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: 70px;
+}
+
+/* LOGO: logo-mark (ô đỏ chữ E hoặc ảnh logo.png) + logo-word (chữ EasyG). */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+/*
+ * Ô vuông bo góc chứa chữ "E" hoặc ảnh logo. Nghiêng -6° và nảy lên khi rê chuột.
+ * Có ảnh assets/images/logo/logo.png thì ảnh phủ lên (xem .logo-mark img).
+ */
+.logo-mark {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  overflow: hidden;
+  left: 7px;
+  background: var(--red);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 0 var(--red-d);
+  transform: rotate(-6deg);
+  transition: transform .45s var(--bounce);
+}
+
+/* Chữ "E" hiển thị khi chưa có ảnh logo. */
+.logo-mark b {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+/* Ảnh logo thật, phủ kín ô, nền trắng. */
+.logo-mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  padding: 4px;
+}
+
+/* Khi ảnh logo tải được (JS thêm class has-img) thì ẩn chữ "E". */
+.logo-mark.has-img b {
+  display: none;
+}
+
+/* Rê chuột vào logo: ô logo xoay ngược + phóng nhẹ. */
+.logo:hover .logo-mark {
+  transform: rotate(8deg) scale(1.1);
+}
+
+/* Chữ "G" trong "EasyG" tô màu đỏ. */
+.logo-word em {
+  font-style: normal;
+  color: var(--red);
+}
+
+/* Biến thể logo trên nền đỏ (footer, thanh admin): chữ trắng. */
+.logo--light .logo-word {
+  color: #fff;
+}
+
+/* Chữ "G" màu vàng ở biến thể logo sáng. */
+.logo--light .logo-word em {
+  color: var(--yellow);
+}
+
+/* Ô logo màu trắng ở biến thể logo sáng. */
+.logo--light .logo-mark {
+  background: #fff;
+  color: var(--red);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .25);
+}
+
+/*
+ * MENU CHÍNH (Trang chủ, Games, Nhà phát triển…). Bị ẩn ở màn hình ≤ 900px (xem responsive.css) và
+ * thay bằng nút ☰.
+ */
+.main-nav {
+  display: flex;
+  gap: .25rem;
+  margin-left: auto;
+}
+
+/* Từng mục trong menu: dạng viên thuốc, chữ đậm. */
+.nav-link {
+  padding: .5rem 1.1rem;
+  border-radius: 999px;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--ink-2);
+  transition: background .2s, color .2s, transform .25s var(--bounce);
+}
+
+/* Rê chuột: nền đỏ nhạt, chữ đỏ, nhích lên 2px. */
+.nav-link:hover {
+  background: var(--red-soft);
+  color: var(--red);
+  transform: translateY(-2px);
+}
+
+/* Mục của TRANG ĐANG XEM (components.js đặt theo data-page của <body>): nền đỏ, chữ trắng. */
+.nav-link.is-active {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--red-d);
+}
+
+/* Cụm bên phải header: nút tìm kiếm, đăng nhập/người dùng, nút ☰. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+/* Nút tròn chỉ có icon (tìm kiếm, đóng, ☰…). Rê chuột: đổi đỏ và xoay nhẹ. */
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--bg-soft);
+  color: var(--ink);
+  transition: background .2s, color .2s, transform .25s var(--bounce);
+}
+
+/* Hiệu ứng rê chuột của nút icon. */
+.icon-btn:hover {
+  background: var(--red);
+  color: #fff;
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* Kích thước icon trong nút tròn. */
+.icon-btn .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Nút ☰ mở menu di động: mặc định ẩn, hiện ở ≤ 900px (xem responsive.css). */
+.burger {
+  display: none;
+}
+
+/* Khung chứa chip người dùng + menu xổ xuống (khi đã đăng nhập). */
+.user-menu {
+  position: relative;
+}
+
+/* Nút tròn dài hiện avatar + tên người đăng nhập; bấm để mở menu. */
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .25rem .8rem .25rem .3rem;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  font-weight: 800;
+  transition: background .2s;
+}
+
+/* Rê chuột vào chip người dùng. */
+.user-chip:hover {
+  background: var(--red-soft);
+}
+
+/* Tên người dùng, cắt bằng "…" nếu quá dài. */
+.user-chip__name {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .95rem;
+}
+
+/*
+ * MENU XỔ XUỐNG của người dùng (Trang quản trị / Đăng xuất). Ẩn mặc định, hiện khi có class
+ * "open".
+ */
+.user-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  min-width: 230px;
+  padding: .5rem;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--sh-lg);
+  border: 2px solid var(--line);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(.97);
+  transform-origin: top right;
+  transition: .22s var(--ease);
+}
+
+/* Trạng thái đang mở của menu người dùng. */
+.user-pop.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Phần đầu menu: tên + vai trò + @tên đăng nhập. */
+.user-pop__who {
+  padding: .7rem .9rem;
+  border-bottom: 2px dashed var(--line);
+  margin-bottom: .35rem;
+  display: grid;
+}
+
+/* Dòng nhỏ vai trò/tên đăng nhập, màu mờ. */
+.user-pop__who small {
+  color: var(--muted);
+}
+
+/* Từng dòng trong menu người dùng. */
+.user-pop a,
+.user-pop button {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  width: 100%;
+  padding: .65rem .9rem;
+  border-radius: 12px;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Rê chuột vào dòng của menu người dùng. */
+.user-pop a:hover,
+.user-pop button:hover {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/*
+ * AVATAR tròn: chữ cái đầu tên + màu nền theo biến --h (JS tính theo tên). Đổi kích thước: --size.
+ */
+.avatar {
+  --size: 38px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-display);
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, hsl(var(--h) 80% 55%), hsl(calc(var(--h) + 40) 75% 42%));
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .15);
+}
+
+/* Avatar cỡ lớn. */
+.avatar--lg {
+  --size: 54px;
+  font-size: 1.4rem;
+}
+
+/* Ô tìm kiếm trượt xuống từ header */
+
+/*
+ * Ô TÌM KIẾM trượt xuống dưới header khi bấm icon kính lúp. Mặc định cao 0 (ẩn); có class "open"
+ * mới bung ra.
+ */
+.search-drop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  border-bottom: 4px solid var(--red);
+  box-shadow: var(--sh-md);
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .35s var(--ease), opacity .25s;
+}
+
+/* Trạng thái đang mở của ô tìm kiếm. */
+.search-drop.open {
+  max-height: 120px;
+  opacity: 1;
+}
+
+/* Dòng chứa icon + ô nhập + nút Tìm. */
+.search-drop__field {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: 1rem 0;
+}
+
+/* Icon kính lúp màu đỏ. */
+.search-drop__field .icon {
+  color: var(--red);
+  width: 26px;
+  height: 26px;
+}
+
+/* Ô nhập tên game cần tìm (bỏ viền mặc định). */
+.search-drop input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: transparent;
+}
+
+/* ---------- Menu di động ---------- */
+
+/*
+ * MENU DI ĐỘNG (trượt từ phải ra) – chỉ dùng ở ≤ 900px. Phủ toàn màn hình nhưng không chặn click
+ * khi đóng.
+ */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+/* Lớp nền tối phía sau menu di động; bấm vào để đóng. */
+.drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 22, 29, .6);
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+/* Bảng menu trắng trượt từ phải. Ẩn bằng translateX(100%), mở thì về 0. */
+.drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86vw, 360px);
+  background: #fff;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transform: translateX(100%);
+  transition: transform .4s var(--ease);
+  border-left: 6px solid var(--red);
+  overflow-y: auto;
+}
+
+/* Khi menu mở: cho phép bấm. */
+.drawer.open {
+  pointer-events: auto;
+}
+
+/* Hiện nền tối khi menu mở. */
+.drawer.open .drawer__backdrop {
+  opacity: 1;
+}
+
+/* Trượt bảng menu vào màn hình. */
+.drawer.open .drawer__panel {
+  transform: none;
+}
+
+/* Hàng đầu menu di động: logo + nút đóng. */
+.drawer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Chữ EasyG trong menu di động. */
+.drawer__top .logo-word {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.8rem;
+}
+
+/* Chữ G đỏ trong menu di động. */
+.drawer__top .logo-word em {
+  font-style: normal;
+  color: var(--red);
+}
+
+/* Danh sách mục menu di động. */
+.drawer__nav {
+  display: grid;
+  gap: .4rem;
+}
+
+/* Từng mục menu di động (to, dễ chạm). */
+.drawer__link {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .85rem 1rem;
+  border-radius: 16px;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  background: var(--bg-soft);
+  transition: transform .2s var(--bounce), background .2s;
+}
+
+/* Hiệu ứng thu nhỏ khi chạm. */
+.drawer__link:active {
+  transform: scale(.97);
+}
+
+/* Mục của trang đang xem. */
+.drawer__link.is-active {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--red-d);
+}
+
+/* Khu đăng nhập/đăng xuất ở cuối menu di động. */
+.drawer__auth {
+  margin-top: auto;
+  display: grid;
+  gap: .6rem;
+}
+
+/* Thẻ hiện người đang đăng nhập trong menu di động. */
+.drawer__who {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .8rem;
+  background: var(--bg-soft);
+  border-radius: 16px;
+}
+
+/* Vai trò, màu mờ. */
+.drawer__who small {
+  display: block;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+
+/*
+ * FOOTER (chân trang) màu đỏ gradient. HTML tạo bởi components.js (footerHtml). Sửa nội dung
+ * footer ở file đó.
+ */
+.site-footer {
+  position: relative;
+  margin-top: 0;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 0%, #ff3b49 0, transparent 45%),
+    linear-gradient(160deg, var(--red) 0%, var(--red-dd) 100%);
+  padding-top: clamp(80px, 9vw, 120px);
+}
+
+/*
+ * Đường lượn sóng ở đầu footer. Màu lấy theo --wave-fill (mặc định trắng) – trùng màu nền section
+ * phía trên để liền mạch.
+ */
+.site-footer__wave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: clamp(40px, 6vw, 80px);
+  fill: var(--wave-fill, #fff);
+  transform: scaleY(-1);
+}
+
+/* Lưới các cột footer: giới thiệu + 3 cột liên kết (tỉ lệ 1.6 : 1 : 1 : 1). */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Dòng mô tả dưới logo footer. */
+.footer-brand p {
+  margin-top: 1rem;
+  max-width: 34ch;
+  color: rgba(255, 255, 255, .85);
+}
+
+/* Tiêu đề từng cột footer (màu vàng). */
+.site-footer h4 {
+  font-size: 1.15rem;
+  margin-bottom: .9rem;
+  color: var(--yellow);
+}
+
+/* Khoảng cách giữa các dòng liên kết. */
+.site-footer li + li {
+  margin-top: .45rem;
+}
+
+/* Liên kết trong footer. */
+.site-footer li a {
+  color: rgba(255, 255, 255, .88);
+  transition: color .2s, padding .2s;
+}
+
+/* Rê chuột: trắng hẳn và thụt vào một chút. */
+.site-footer li a:hover {
+  color: #fff;
+  padding-left: 6px;
+}
+
+/* Dòng bản quyền dưới cùng của footer. */
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  margin-top: 3rem;
+  padding: 1.2rem 0;
+  border-top: 2px dashed rgba(255, 255, 255, .28);
+  font-size: .92rem;
+  color: rgba(255, 255, 255, .8);
+  position: relative;
+  z-index: 2;
+}
+
+/* Chữ "EasyG" khổng lồ mờ làm họa tiết cuối trang. Muốn bỏ: đặt display: none. */
+.footer-giant {
+  font-family: var(--f-display);
+  font-weight: 800;
+  text-align: center;
+  line-height: .78;
+  font-size: clamp(6rem, 26vw, 24rem);
+  color: rgba(255, 255, 255, .08);
+  margin-top: -.5rem;
+  user-select: none;
+  white-space: nowrap;
+  transform: translateY(14%);
+}
+
+/*
+ * NÚT "LÊN ĐẦU TRANG" (hình tròn vàng, góc phải dưới). Ẩn mặc định, hiện sau khi cuộn > 600px (JS
+ * thêm class "show").
+ */
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 0 var(--yellow-d), var(--sh-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(.8);
+  transition: .35s var(--bounce);
+}
+
+/* Trạng thái hiện của nút lên đầu trang. */
+.to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Rê chuột: nhích lên + phóng nhẹ. */
+.to-top:hover {
+  transform: translateY(-4px) scale(1.06);
+}
+
+/* Kích thước mũi tên trong nút. */
+.to-top .icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- Banner trang con ---------- */
+
+/*
+ * BANNER ĐỎ ĐẦU CÁC TRANG CON (Games, Nhà phát triển, Giới thiệu, Liên hệ). Chứa breadcrumb + tiêu
+ * đề + mô tả + sóng ở đáy.
+ */
+.page-hero {
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(48px, 7vw, 90px) 0 clamp(80px, 10vw, 130px);
+  background:
+    radial-gradient(circle at 88% 12%, #ff4d5a 0, transparent 42%),
+    linear-gradient(135deg, var(--red) 0%, var(--red-d) 100%);
+}
+
+/* Lớp chấm bi trang trí mờ dần sang phải. */
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .22;
+  background-image: radial-gradient(rgba(255, 255, 255, .8) 2px, transparent 2.2px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(120deg, #000, transparent 70%);
+  -webkit-mask-image: linear-gradient(120deg, #000, transparent 70%);
+}
+
+/*
+ * Khung chứa các hình tròn trang trí trôi nổi (HTML: <div class="page-
+ * hero__deco"><i></i><i></i><i></i></div>).
+ */
+.page-hero__deco {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Chung cho 3 hình trang trí: tròn, trôi chậm. */
+.page-hero__deco i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+/* Hình tròn lớn trắng mờ ở góc phải trên. */
+.page-hero__deco i:nth-child(1) {
+  width: 220px;
+  height: 220px;
+  right: 6%;
+  top: -60px;
+  background: rgba(255, 255, 255, .12);
+}
+
+/* Hình tròn vàng. */
+.page-hero__deco i:nth-child(2) {
+  width: 90px;
+  height: 90px;
+  right: 22%;
+  bottom: 40px;
+  background: var(--yellow);
+  opacity: .9;
+  animation-delay: -3s;
+}
+
+/* Vòng xanh dương. */
+.page-hero__deco i:nth-child(3) {
+  width: 46px;
+  height: 46px;
+  left: 48%;
+  top: 28px;
+  border: 8px solid var(--blue);
+  animation-delay: -5s;
+}
+
+/* BREADCRUMB (đường dẫn "Trang chủ > Games > …"). */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+  font-weight: 700;
+  font-size: .95rem;
+  opacity: .92;
+  margin-bottom: 1rem;
+}
+
+/* Rê chuột vào mục breadcrumb: gạch chân. */
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+/* Mũi tên nhỏ ngăn cách các mục breadcrumb. */
+.crumbs .icon {
+  width: 14px;
+  height: 14px;
+  opacity: .8;
+}
+
+/* Tiêu đề lớn của banner trang con (cỡ chữ tự co theo màn hình bằng clamp). */
+.page-hero h1 {
+  font-size: clamp(2.3rem, 6.2vw, 4.4rem);
+  text-shadow: 0 4px 0 rgba(0, 0, 0, .14);
+}
+
+/* Dòng mô tả dưới tiêu đề banner. */
+.page-hero p {
+  margin-top: .9rem;
+  max-width: 58ch;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  opacity: .95;
+}
+
+/*
+ * SÓNG ở đáy banner (hero, page-hero) – chuyển mượt sang nền trắng bên dưới. fill = màu của
+ * --wave-fill.
+ */
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(40px, 6vw, 84px);
+  fill: var(--wave-fill, #fff);
+  z-index: 1;
+}
+
+/* ---------- Khối nội dung chung ---------- */
+
+/*
+ * KHỐI NỘI DUNG chung: chừa khoảng trên/dưới (padding) co giãn theo màn hình. Mọi section trang
+ * chủ dùng class này.
+ */
+.section {
+  padding: clamp(56px, 8vw, 104px) 0;
+  position: relative;
+}
+
+/* Biến thể nền xám nhạt – dùng xen kẽ để các khối nhìn tách biệt. */
+.section--soft {
+  background: var(--bg-soft);
+}
+
+/*
+ * ĐẦU MỖI SECTION: nhãn nhỏ (eyebrow) + tiêu đề lớn bên trái, liên kết "Xem tất cả" bên phải.
+ */
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+/* NHÃN NHỎ nghiêng phía trên tiêu đề section (nền đỏ). Có biến thể --yellow, --blue. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .3rem .9rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: .95rem;
+  transform: rotate(-2deg);
+  box-shadow: 0 3px 0 var(--red-d);
+}
+
+/* Nhãn màu vàng. */
+.eyebrow--yellow {
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--yellow-d);
+}
+
+/* Nhãn màu xanh dương. */
+.eyebrow--blue {
+  background: var(--blue);
+  box-shadow: 0 3px 0 #0079a8;
+}
+
+/* Tiêu đề lớn của section. */
+.sec-head h2 {
+  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  margin-top: .6rem;
+}
+
+/* Chữ được tô vàng như bút dạ quang (thẻ <mark> trong tiêu đề, hoặc class .swoosh). */
+.sec-head h2 mark,
+.swoosh {
+  background: linear-gradient(transparent 62%, var(--yellow) 62% 92%, transparent 92%);
+  color: inherit;
+  padding: 0 .1em;
+}
+
+/* Dòng mô tả nhỏ dưới tiêu đề section. */
+.sec-head p {
+  color: var(--muted);
+  max-width: 52ch;
+  margin-top: .5rem;
+}
+
+/* Liên kết "Xem tất cả ➜" màu đỏ. */
+.link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--red);
+}
+
+/* Mũi tên của liên kết "xem thêm". */
+.link-more .icon {
+  transition: transform .25s var(--bounce);
+}
+
+/* Rê chuột: mũi tên trượt sang phải. */
+.link-more:hover .icon {
+  transform: translateX(6px);
+}
+
+/*
+ * LƯỚI THẺ GAME: tự chia cột (mỗi cột tối thiểu 240px, tự xuống dòng). Muốn thẻ nhỏ/lớn hơn: sửa
+ * 240px. Ở điện thoại xem responsive.css (2 cột).
+ */
+.grid-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: clamp(16px, 2.2vw, 28px);
+}
+
+/* LƯỚI THẺ NHÀ PHÁT TRIỂN: mỗi cột tối thiểu 260px. */
+.grid-devs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: clamp(16px, 2.2vw, 28px);
+}
+
+/* ==========================================================
+ * HEADER – bổ sung cho Đăng ký / menu người dùng (đặt trước)
+ ========================================================== */
+
+/* Khu đăng nhập/đăng ký bên phải header: hai nút nằm cạnh nhau. */
+#authSlot {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+/* Mục trong menu người dùng (có số lượng đặt trước bên phải). */
+.user-pop a {
+  position: relative;
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Đăng ký tài khoản – EasyG</title>
+  <meta name="description" content="Tạo tài khoản EasyG miễn phí để đặt trước game và viết đánh giá, review.">
+  <meta name="theme-color" content="#e60012">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e60012'/%3E%3Ctext x='32' y='47' font-family='Arial Black,sans-serif' font-size='42' font-weight='900' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- CSS – nạp theo thứ tự, file sau ghi đè file trước:
+       base (biến màu, reset) → layout (header/footer) → components (nút, thẻ, form) → pages (từng trang) → responsive (điện thoại/tablet) -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <!-- Đánh dấu trình duyệt có JavaScript (để bật hiệu ứng hiện dần khi cuộn – xem .js .reveal trong base.css) -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<!-- TRANG ĐĂNG KÝ TÀI KHOẢN. Xử lý bởi assets/js/register.js (đăng ký xong tự đăng nhập, tài khoản có vai trò "Người dùng") -->
+<body data-page="register">
+  <!-- HEADER: assets/js/components.js tự chèn vào thẻ này -->
+  <div id="app-header"></div>
+  <main id="main" class="auth">
+    <!-- NỬA ĐỎ bên trái: lời chào + quyền lợi khi có tài khoản -->
+    <section class="auth__art">
+      <div aria-hidden="true">
+        <div class="pad"><span>X</span><span>Y</span><span>A</span><span>B</span></div>
+        <i class="shape shape--ring"></i><i class="shape shape--tri"></i>
+      </div>
+      <span class="kicker" style="width:fit-content">★ Tham gia EasyG</span>
+      <h1 style="margin-top:1rem">Tạo tài khoản,<br>chơi game thả ga!</h1>
+      <p>Chỉ mất vài giây để bắt đầu. Có tài khoản, bạn sẽ:</p>
+      <ul class="perks">
+        <li>Đặt trước game và lưu vào danh sách riêng của bạn</li>
+        <li>Chấm điểm và viết review cho game đã chơi</li>
+        <li>Xem lại mọi thứ bạn đã đặt trước và đánh giá bất cứ lúc nào</li>
+      </ul>
+    </section>
+    <!-- NỬA PHẢI: thẻ form đăng ký -->
+    <section class="auth__main">
+      <div class="auth__card">
+        <h2>Đăng ký</h2>
+        <p>Điền thông tin bên dưới để tạo tài khoản mới.</p>
+        <!-- FORM ĐĂNG KÝ: họ tên, tên đăng nhập, email, mật khẩu, nhập lại mật khẩu. Quy tắc kiểm tra: Auth.checkRegister trong auth.js -->
+        <form id="registerForm" novalidate style="margin-top:1rem">
+          <div class="field"><label for="rName">Họ và tên</label>
+            <div class="input-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+            <input class="input" id="rName" name="name" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A"></div><span class="field-error"></span></div>
+          <div class="field"><label for="rUser">Tên đăng nhập</label>
+            <div class="input-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+            <input class="input" id="rUser" name="username" type="text" autocomplete="username" placeholder="3–30 ký tự, chữ không dấu hoặc số"></div><span class="field-error"></span></div>
+          <div class="field"><label for="rMail">Email</label>
+            <div class="input-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+            <input class="input" id="rMail" name="email" type="email" autocomplete="email" placeholder="ban@example.com"></div><span class="field-error"></span></div>
+          <div class="field"><label for="rPass">Mật khẩu</label>
+            <div class="input-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input class="input" id="rPass" name="password" type="password" autocomplete="new-password" placeholder="Ít nhất 4 ký tự">
+            <button class="toggle-eye" type="button" data-target="rPass" aria-label="Hiện / ẩn mật khẩu"></button></div><span class="field-error"></span></div>
+          <div class="field"><label for="rPass2">Nhập lại mật khẩu</label>
+            <div class="input-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input class="input" id="rPass2" name="password2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu ở trên">
+            <button class="toggle-eye" type="button" data-target="rPass2" aria-label="Hiện / ẩn mật khẩu"></button></div><span class="field-error"></span></div>
+          <button class="btn btn-primary btn-block" type="submit">Tạo tài khoản</button>
+        </form>
+        <p class="auth__alt">Đã có tài khoản? <a id="toLogin" href="login.html">Đăng nhập</a></p>
+      </div>
+    </section>
+  </main>
+  <!-- JAVASCRIPT – THỨ TỰ NẠP RẤT QUAN TRỌNG (file sau dùng file trước):
+       data (dữ liệu mẫu) → storage (lưu trữ) → auth (đăng nhập) → ui (tiện ích) → components (header/footer) → [preorder] → file riêng của trang -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/components.js"></script>
+  <!-- Script riêng của trang ĐĂNG KÝ -->
+  <script src="assets/js/register.js"></script>
+</body>
+</html>

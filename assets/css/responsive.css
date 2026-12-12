@@ -1,0 +1,862 @@
+/* ==========================================================
+  RESPONSIVE.CSS – GIAO DIỆN THEO KÍCH THƯỚC MÀN HÌNH
+  Chứa các @media: ≤1100px (laptop nhỏ), ≤900px (máy tính bảng), ≤640px (điện thoại), ≤360px (điện thoại rất nhỏ), thiết bị cảm ứng.
+  File này được nạp CUỐI CÙNG để ghi đè các quy tắc ở file khác.
+  Phần responsive của ĐẶT TRƯỚC / ĐĂNG KÝ nằm ở CUỐI FILE.
+  KHI MUỐN: sửa giao diện trên điện thoại/máy tính bảng → sửa ở đây.
+   ========================================================== */
+
+/* ---------- Laptop nhỏ ---------- */
+
+/* LAPTOP NHỎ (≤ 1100px): thu gọn menu, footer còn 2 cột, bộ lọc games còn 2 cột. */
+@media (max-width: 1100px) {
+  /* Thu nhỏ khoảng đệm + cỡ chữ để 5 mục menu vừa hàng. */
+  .nav-link {
+    padding: .5rem .85rem;
+    font-size: 1rem;
+  }
+
+  /* Số cột của footer giảm dần theo màn hình. */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Bộ lọc games: thu còn 2 cột (ô tìm kiếm chiếm cả hàng). */
+  .toolbar__row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Ô tìm theo tên chiếm cả hàng. */
+  .toolbar__row .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Ô thống kê: 2 cột x 2 hàng. */
+  .stats {
+    gap: 14px;
+  }
+
+  /* Tổng quan admin: 2 khung xếp dọc. */
+  .adm-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Máy tính bảng ---------- */
+
+/*
+ * MÁY TÍNH BẢNG (≤ 900px): ẨN menu ngang → hiện nút ☰ (menu di động); hero/chi tiết game/giới
+ * thiệu/liên hệ/đăng nhập chuyển 1 cột; menu admin thành ngăn kéo.
+ */
+@media (max-width: 900px) {
+  /* Header thấp hơn một chút (--header-h) ở màn hình nhỏ. */
+  :root {
+    --header-h: 70px;
+  }
+
+  /* ẨN menu ngang (đã có menu di động). */
+  .main-nav {
+    display: none;
+  }
+
+  /* HIỆN nút ☰. */
+  .burger {
+    display: grid;
+  }
+
+  /* Đẩy cụm nút sang sát phải. */
+  .header-actions {
+    margin-left: auto;
+  }
+
+  /* Header thấp hơn. */
+  .header-inner {
+    height: 64px;
+  }
+
+  /* Hero: bớt đệm trên, chừa đáy cho sóng + dải vàng. */
+  .hero {
+    padding-bottom: 130px;
+  }
+
+  /* Hero về 1 cột, căn giữa chữ. */
+  .hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  /* Căn giữa đoạn mô tả và ô tìm kiếm. */
+  .hero__lead,
+  .hero-search {
+    margin-inline: auto;
+  }
+
+  /* Căn giữa nút và chip gợi ý. */
+  .hero__cta,
+  .hero__chips {
+    justify-content: center;
+  }
+
+  /* Chồng thẻ game co nhỏ lại. */
+  .hero__stack {
+    height: clamp(330px, 62vw, 440px);
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Chữ PLAY lùi lên một chút. */
+  .hero__word {
+    bottom: 9%;
+  }
+
+  /* Ẩn tay cầm bên trái (tránh đè chữ). */
+  .pad--1 {
+    display: none;
+  }
+
+  /* Thu nhỏ hình tròn trang trí lớn. */
+  .page-hero__deco i:nth-child(1) {
+    width: 150px;
+    height: 150px;
+    right: -40px;
+  }
+
+  /* Thu nhỏ hình tròn vàng. */
+  .page-hero__deco i:nth-child(2) {
+    width: 54px;
+    height: 54px;
+    right: 8%;
+    bottom: 46px;
+  }
+
+  /* Ô thống kê: 2 cột x 2 hàng. */
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Khối giới thiệu về 1 cột. */
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  /* Minh họa lên trên chữ, thấp hơn. */
+  .about-art {
+    min-height: 260px;
+    order: -1;
+  }
+
+  /* Liên hệ về 1 cột. */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Banner chi tiết game về 1 cột, căn giữa. */
+  .gd-hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  /* Thu nhỏ ảnh bìa nổi. */
+  .gd-cover {
+    width: min(62%, 280px);
+  }
+
+  /* Căn giữa nhãn, meta và nút. */
+  .gd-tags,
+  .gd-meta,
+  .gd-actions {
+    justify-content: center;
+  }
+
+  /* Căn giữa breadcrumb. */
+  .gd-hero .crumbs {
+    justify-content: center;
+  }
+
+  /* Khối đánh giá về 1 cột. */
+  .rv-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Cột trái hết dính, nằm trên danh sách review. */
+  .rv-side {
+    position: static;
+  }
+
+  /* Chi tiết hãng về 1 cột, căn giữa. */
+  .dev-detail__head {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  /* Căn giữa nhãn thống kê. */
+  .dev-detail__stats {
+    justify-content: center;
+  }
+
+  /* Trang đăng nhập xếp dọc: nửa đỏ trên, form dưới. */
+  .auth {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  /* Nửa đỏ thấp hơn. */
+  .auth__art {
+    padding: 36px var(--gutter) 70px;
+  }
+
+  /* Ẩn tay cầm trang trí. */
+  .auth__art .pad {
+    display: none;
+  }
+
+  /* Form đăng nhập trồi lên đè một phần nửa đỏ, bo góc trên. */
+  .auth__main {
+    margin-top: -34px;
+    border-radius: 34px 34px 0 0;
+    position: relative;
+    z-index: 2;
+    padding-top: 28px;
+  }
+
+  /* Admin: thanh bên trượt ra */
+
+  /* Admin về 1 cột (menu thành ngăn kéo). */
+  .adm {
+    grid-template-columns: 1fr;
+  }
+
+  /* Menu admin thành NGĂN KÉO trượt từ trái (ẩn mặc định). */
+  .adm-side {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(84vw, 300px);
+    transform: translateX(-102%);
+    transition: transform .4s var(--ease);
+  }
+
+  /* Khi bấm ☰ (JS thêm class side-open): ngăn kéo trượt ra. */
+  .adm.side-open .adm-side {
+    transform: none;
+  }
+
+  /* Nền tối phía sau ngăn kéo. */
+  .adm-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(22, 22, 29, .6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+  }
+
+  /* Hiện nền tối khi ngăn kéo mở. */
+  .adm.side-open .adm-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* HIỆN nút ☰ trên thanh admin. */
+  .adm-top .burger {
+    display: grid;
+  }
+}
+
+/* ---------- Điện thoại ---------- */
+
+/*
+ * ĐIỆN THOẠI (≤ 640px): lưới game 2 cột, thẻ hãng xếp ngang, popup trượt từ dưới lên, bảng admin
+ * thành danh sách thẻ, cỡ chữ/nút nhỏ lại.
+ */
+@media (max-width: 640px) {
+  /* Cỡ chữ gốc nhỏ hơn một chút trên điện thoại. */
+  body {
+    font-size: 15.5px;
+  }
+
+  /* Ẩn chữ "Đăng nhập", chỉ giữ icon. */
+  .header-login span {
+    display: none;
+  }
+
+  /* Nút đăng nhập thành hình tròn. */
+  .header-login {
+    padding: .55rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+
+  /* Ẩn tên + mũi tên, chỉ còn avatar. */
+  .user-chip__name,
+  .user-chip > .icon {
+    display: none;
+  }
+
+  /* Chip người dùng gọn hơn. */
+  .user-chip {
+    padding: .2rem;
+  }
+
+  /* Logo nhỏ hơn. */
+  .logo {
+    font-size: 1.55rem;
+  }
+
+  /* Ô logo nhỏ hơn. */
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Hero: bớt đệm trên, chừa đáy cho sóng + dải vàng. */
+  .hero {
+    padding-top: 28px;
+  }
+
+  /* Tiêu đề hero co theo bề rộng màn hình. */
+  .hero h1 {
+    font-size: clamp(2.3rem, 11.5vw, 3.3rem);
+  }
+
+  /* Ô tìm kiếm hero gọn hơn. */
+  .hero-search {
+    padding-left: 1rem;
+  }
+
+  /* Nút "Tìm ngay" nhỏ hơn. */
+  .hero-search .btn {
+    padding: .6rem 1.1rem;
+    font-size: 1rem;
+  }
+
+  /* Hai nút hero rộng hết hàng. */
+  .hero__cta .btn {
+    flex: 1 1 100%;
+  }
+
+  /* Chồng thẻ game co nhỏ lại. */
+  .hero__stack {
+    height: 330px;
+  }
+
+  /* Thẻ trong chồng hero nhỏ hơn. */
+  .hero-card {
+    width: 150px;
+    border-width: 4px;
+    border-radius: 22px;
+  }
+
+  /* Thẻ giữa nhỏ hơn. */
+  .hc2 {
+    width: 168px;
+    margin-left: -84px;
+  }
+
+  /* Thanh tên game gọn hơn. */
+  .hero-card__info {
+    padding: 1.6rem .6rem .6rem;
+  }
+
+  /* Tên game cỡ nhỏ. */
+  .hero-card__info strong {
+    font-size: .88rem;
+  }
+
+  /* Vòng điểm nhỏ. */
+  .hero-card__info .score {
+    --size: 38px;
+  }
+
+  /* Tay cầm trang trí mờ hơn. */
+  .pad {
+    opacity: .6;
+  }
+
+  /* Dải vàng chồng lên hero ít hơn. */
+  .marquee {
+    margin-top: -30px;
+  }
+
+  /* Khoảng cách dưới tiêu đề section nhỏ hơn. */
+  .sec-head {
+    margin-bottom: 24px;
+  }
+
+  /* LƯỚI GAME 2 CỘT (360px trở xuống: 1 cột). */
+  .grid-games {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* Thẻ game bo góc nhỏ hơn. */
+  .game-card {
+    border-radius: 18px;
+  }
+
+  /* Vòng điểm nhỏ hơn. */
+  .game-card__cover .score {
+    --size: 42px;
+    right: 8px;
+    top: 8px;
+  }
+
+  /* Nhãn thể loại nhỏ hơn. */
+  .game-card__genre {
+    left: 8px;
+    bottom: 8px;
+    font-size: .7rem;
+    padding: .12rem .6rem;
+  }
+
+  /* Phần chữ của thẻ gọn hơn. */
+  .game-card__body {
+    padding: .75rem .8rem .9rem;
+  }
+
+  /* Tên game nhỏ hơn. */
+  .game-card__title {
+    font-size: 1rem;
+  }
+
+  /* Tên hãng nhỏ hơn. */
+  .game-card__dev {
+    font-size: .8rem;
+  }
+
+  /* Ngày + số review xếp dọc, chữ nhỏ. */
+  .game-card__foot {
+    font-size: .74rem;
+    flex-direction: column;
+    gap: .15rem;
+  }
+
+  /* Thẻ hãng 1 cột. */
+  .grid-devs {
+    grid-template-columns: 1fr;
+  }
+
+  /* Thẻ hãng xếp ngang: logo trái, tên phải. */
+  .dev-card {
+    flex-direction: row;
+    text-align: left;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Logo nhỏ hơn. */
+  .dev-card__logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 22px;
+  }
+
+  /* Tên hãng chiếm phần còn lại của hàng. */
+  .dev-card__name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Mô tả xuống hàng riêng. */
+  .dev-card__desc {
+    flex: 1 1 100%;
+  }
+
+  /* Ô thống kê: 2 cột x 2 hàng. */
+  .stats {
+    gap: 10px;
+  }
+
+  /* Ô thống kê gọn hơn. */
+  .stat {
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: 1.1rem .6rem;
+  }
+
+  /* Ô tính năng 1 cột. */
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  /* Dải kêu gọi bo góc nhỏ hơn. */
+  .cta-band {
+    border-radius: 26px;
+  }
+
+  /* Form về 1 cột. */
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Thanh lọc bo góc nhỏ hơn. */
+  .toolbar {
+    border-radius: 24px;
+    box-shadow: 0 14px 30px rgba(22, 22, 29, .2);
+  }
+
+  /* Bộ lọc games: thu còn 2 cột (ô tìm kiếm chiếm cả hàng). */
+  .toolbar__row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Ô tìm theo tên và nút "Xóa lọc" chiếm cả hàng. */
+  .toolbar__row .field:first-child,
+  .toolbar__row .btn {
+    grid-column: 1 / -1;
+  }
+
+  /* Số cột của footer giảm dần theo màn hình. */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.8rem 1rem;
+  }
+
+  /* Cột giới thiệu footer chiếm cả hàng. */
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  /* Dòng bản quyền xếp dọc, căn giữa. */
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Thu nhỏ ảnh bìa nổi. */
+  .gd-cover {
+    width: min(58%, 220px);
+  }
+
+  /* Khối điểm gọn hơn. */
+  .gd-score {
+    padding-right: 1.1rem;
+  }
+
+  /* Vòng điểm nhỏ hơn. */
+  .gd-score .score {
+    --size: 72px;
+  }
+
+  /* Nút rộng hết hàng. */
+  .gd-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  /* Thanh mục sát lề hơn. */
+  .gd-nav-wrap {
+    margin-top: -28px;
+    padding: 0 12px;
+  }
+
+  /* Mục thanh mục gọn hơn. */
+  .gd-nav a {
+    padding: .4rem .9rem;
+    font-size: .95rem;
+  }
+
+  /* Thư viện ảnh 2 cột. */
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  /* Bóng đổ cứng nhỏ hơn. */
+  .panel,
+  .dev-detail__box,
+  .form-card,
+  .auth__card {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  /* Popup bám đáy màn hình. */
+  .modal {
+    padding: 0;
+    align-items: end;
+  }
+
+  /* Popup rộng hết màn hình, bo góc trên (kiểu trượt từ dưới lên). */
+  .modal__box,
+  .modal__box--sm,
+  .modal__box--lg {
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 28px 28px 0 0;
+  }
+
+  /* Nút trong chân popup chia đều. */
+  .modal__foot .btn {
+    flex: 1;
+  }
+
+  /* Thông báo nổi rộng gần hết màn hình, nằm sát đáy (chừa vùng an toàn của iPhone). */
+  .toasts {
+    right: 10px;
+    left: 10px;
+    width: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+
+  /* Nút lên đầu trang nhỏ hơn. */
+  .to-top {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 46px;
+    height: 46px;
+  }
+
+  /* Nút ảnh trước sát lề. */
+  .lightbox__prev {
+    left: 4px;
+  }
+
+  /* Nút ảnh sau sát lề. */
+  .lightbox__next {
+    right: 4px;
+  }
+
+  /* Nút mũi tên lightbox nhỏ hơn. */
+  .lightbox__btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Bảng quản trị chuyển thành thẻ */
+
+  /* Ẩn tên người dùng, chỉ giữ avatar. */
+  .adm-who > div {
+    display: none;
+  }
+
+  /* Thẻ thống kê 2 cột (≤ 360px: 1 cột). */
+  .adm-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Con số nhỏ hơn. */
+  .adm-stat b {
+    font-size: 2.2rem;
+  }
+
+  /* Bóng đổ nhỏ hơn. */
+  .adm-panel {
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  /* BẢNG ADMIN → DANH SÁCH THẺ: bỏ bố cục bảng. */
+  .tbl {
+    min-width: 0;
+    border-spacing: 0;
+  }
+
+  /* Ẩn dòng tiêu đề cột (nhãn từng ô lấy từ data-label). */
+  .tbl thead {
+    display: none;
+  }
+
+  /* Biến phần tử bảng thành khối xếp dọc. */
+  .tbl,
+  .tbl tbody,
+  .tbl tr,
+  .tbl td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Mỗi hàng thành một thẻ xám bo góc. */
+  .tbl tr {
+    background: var(--bg-soft);
+    border-radius: 20px;
+    padding: .8rem .9rem;
+    margin-bottom: 12px;
+  }
+
+  /* Bỏ hiệu ứng dịch ngang khi rê chuột. */
+  .tbl tbody tr:hover {
+    transform: none;
+  }
+
+  /* Mỗi ô là một dòng "nhãn ... giá trị". */
+  .tbl td {
+    background: transparent !important;
+    padding: .3rem 0;
+    border-radius: 0 !important;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    text-align: right;
+  }
+
+  /* Hiện nhãn cột lấy từ thuộc tính data-label của ô. */
+  .tbl td::before {
+    content: attr(data-label);
+    flex: none;
+    font-weight: 800;
+    font-size: .76rem;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  /* Ô đầu hàng (tên) nằm trên cùng, có đường kẻ đứt phía dưới. */
+  .tbl td.cell-first {
+    display: block;
+    text-align: left;
+    padding-bottom: .5rem;
+    border-bottom: 2px dashed var(--line);
+    margin-bottom: .3rem;
+  }
+
+  /* Ô đầu hàng không cần nhãn. */
+  .tbl td.cell-first::before {
+    display: none;
+  }
+
+  /* Cho phép chữ dài xuống dòng. */
+  .tbl .clip {
+    max-width: 60%;
+    white-space: normal;
+  }
+
+  /* Ô nút thao tác không cần nhãn. */
+  .tbl td.cell-actions::before {
+    display: none;
+  }
+
+  /* Nút thao tác nằm cuối thẻ, căn phải. */
+  .tbl td.cell-actions {
+    justify-content: flex-end;
+    padding-top: .6rem;
+  }
+
+  /* Dòng top game gọn hơn. */
+  .top-item {
+    grid-template-columns: 28px 42px 1fr auto;
+    gap: .6rem;
+  }
+}
+
+/* ---------- Điện thoại rất nhỏ ---------- */
+
+/* ĐIỆN THOẠI RẤT NHỎ (≤ 360px): lưới game về 1 cột. */
+@media (max-width: 360px) {
+  /* LƯỚI GAME 2 CỘT (360px trở xuống: 1 cột). */
+  .grid-games {
+    grid-template-columns: 1fr;
+  }
+
+  /* Ảnh bìa thẻ game chuyển sang tỉ lệ ngang 16:11 (1 cột). */
+  .game-card__cover {
+    aspect-ratio: 16 / 11;
+  }
+
+  /* Thẻ trong chồng hero nhỏ hơn. */
+  .hero-card {
+    width: 128px;
+  }
+
+  /* Thẻ giữa nhỏ hơn. */
+  .hc2 {
+    width: 148px;
+    margin-left: -74px;
+  }
+
+  /* Thẻ thống kê 2 cột (≤ 360px: 1 cột). */
+  .adm-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Số cột của footer giảm dần theo màn hình. */
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Thiết bị cảm ứng: bỏ hiệu ứng nghiêng/nổi khi chạm ---------- */
+
+/*
+ * THIẾT BỊ CẢM ỨNG (không có chuột): bỏ hiệu ứng nổi/nghiêng khi "rê chuột" vì dễ bị kẹt sau khi
+ * chạm.
+ */
+@media (hover: none) {
+  /* Không nhấc thẻ lên khi "rê chuột". */
+  .game-card:hover,
+  .dev-card:hover {
+    transform: none;
+  }
+
+  /* Không phóng ảnh khi "rê chuột". */
+  .game-card:hover .game-card__ph {
+    transform: none;
+  }
+
+  /* Không nhấc nút khi "rê chuột". */
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+ * BỔ SUNG: ĐẶT TRƯỚC / ĐĂNG KÝ trên màn hình nhỏ
+ ========================================================== */
+
+/* ≤ 900px: ẩn nút "Đăng ký" trên header (đã có trong menu di động). */
+@media (max-width: 900px) {
+  /* Nút Đăng ký ở header chỉ hiện trên màn hình rộng; menu di động có nút riêng. */
+  .header-register {
+    display: none;
+  }
+
+  /* Dòng đặt trước: ảnh + thông tin ở trên, nút ở dưới. */
+  .pre-item {
+    grid-template-columns: 84px 1fr;
+  }
+
+  .pre-item__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}
+
+/* ≤ 640px: nút đặt trước trên thẻ game nhỏ lại cho vừa thẻ 2 cột. */
+@media (max-width: 640px) {
+  /* Nút tròn đặt trước nhỏ hơn và sát góc hơn. */
+  .preorder-btn {
+    width: 34px;
+    height: 34px;
+    top: 8px;
+    left: 8px;
+  }
+
+  .preorder-btn .icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Dòng đặt trước: ảnh nhỏ hơn, nút chiếm trọn hàng. */
+  .pre-item {
+    grid-template-columns: 72px 1fr;
+    gap: .8rem;
+    padding: .8rem;
+  }
+
+  .pre-item h3 {
+    font-size: 1.1rem;
+  }
+
+  .pre-item__actions {
+    justify-content: space-between;
+  }
+
+  .pre-head .btn {
+    width: 100%;
+  }
+}

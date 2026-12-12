@@ -1,0 +1,630 @@
+/* ==========================================================
+  ADMIN.CSS – GIAO DIỆN TRANG QUẢN TRỊ (admin.html)
+  Chứa: menu bên trái, thanh trên, thẻ thống kê, bảng dữ liệu, nút thao tác, phân trang.
+  Popup/form/nút dùng chung nằm ở components.css.
+   ========================================================== */
+
+/* TRANG QUẢN TRỊ (admin.html). Prefix "adm-" = admin. Nền xám nhạt. */
+.adm-body {
+  background: var(--bg-soft);
+}
+
+/*
+ * Bố cục toàn trang admin: cột trái cố định 272px (menu) + vùng nội dung. Ở ≤ 900px menu thành
+ * ngăn kéo.
+ */
+.adm {
+  display: grid;
+  grid-template-columns: 272px 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/*
+ * THANH MENU BÊN TRÁI (nền đen, viền đỏ bên phải), dính khi cuộn. Nội dung tạo bởi admin.js
+ * (renderChrome).
+ */
+.adm-side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 120;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.3rem 1rem;
+  background: linear-gradient(180deg, #1c1c26, #12121a);
+  color: #fff;
+  border-right: 6px solid var(--red);
+}
+
+/* Logo ở đầu thanh menu admin. */
+.adm-side .logo {
+  padding: .2rem .4rem;
+}
+
+/* Danh sách các mục: Tổng quan, Games, Nhà phát triển, Đánh giá & Reviews, Người dùng. */
+.adm-nav {
+  display: grid;
+  gap: .35rem;
+}
+
+/* Tiêu đề nhóm "QUẢN LÝ". */
+.adm-nav small {
+  margin: .6rem .6rem .2rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: .72rem;
+  color: rgba(255, 255, 255, .45);
+}
+
+/* Một mục menu (icon + chữ). */
+.adm-nav button,
+.adm-side__foot a,
+.adm-side__foot button {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  padding: .75rem 1rem;
+  border-radius: 16px;
+  text-align: left;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, .78);
+  transition: background .2s, color .2s, transform .25s var(--bounce);
+}
+
+/* Rê chuột mục menu: sáng lên + dịch sang phải. */
+.adm-nav button:hover,
+.adm-side__foot a:hover,
+.adm-side__foot button:hover {
+  background: rgba(255, 255, 255, .09);
+  color: #fff;
+  transform: translateX(4px);
+}
+
+/* Mục ĐANG XEM: nền đỏ. */
+.adm-nav button.is-on {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--red-d);
+}
+
+/* Số lượng bản ghi cạnh tên mục (ví dụ Games 14). */
+.adm-nav .count-badge {
+  margin-left: auto;
+  padding: .05rem .6rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .16);
+  font-size: .8rem;
+}
+
+/* Cuối menu: "Về website" và "Đăng xuất". */
+.adm-side__foot {
+  margin-top: auto;
+  display: grid;
+  gap: .3rem;
+  padding-top: 1rem;
+  border-top: 2px dashed rgba(255, 255, 255, .15);
+}
+
+/* Nền tối phía sau menu ngăn kéo (chỉ dùng ở ≤ 900px). */
+.adm-backdrop {
+  display: none;
+}
+
+/* Vùng bên phải: thanh trên + nội dung. */
+.adm-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * THANH TRÊN CÙNG của admin: nút ☰ (điện thoại), tiêu đề mục, người đăng nhập. Dính khi cuộn.
+ */
+.adm-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .85rem clamp(16px, 3vw, 32px);
+  background: rgba(246, 246, 250, .92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--line);
+}
+
+/* Tiêu đề mục đang xem (Tổng quan, Games…). */
+.adm-top h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Nút ☰ mở menu: ẩn trên máy tính, hiện ở ≤ 900px. */
+.adm-top .burger {
+  display: none;
+}
+
+/* Avatar + tên + vai trò người đang đăng nhập. */
+.adm-who {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 800;
+}
+
+/* Dòng vai trò. */
+.adm-who small {
+  display: block;
+  color: var(--muted);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Vùng nội dung chính (admin.js đổ HTML vào #admContent). */
+.adm-content {
+  padding: clamp(16px, 3vw, 32px);
+  display: grid;
+  gap: clamp(16px, 2.4vw, 28px);
+  align-content: start;
+}
+
+/* Hàng 4 THẺ THỐNG KÊ ở Tổng quan. */
+.adm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+}
+
+/* Một thẻ thống kê màu đặc (Games / Hãng / Đánh giá / Người dùng). */
+.adm-stat {
+  position: relative;
+  overflow: hidden;
+  padding: 1.3rem 1.4rem;
+  border-radius: var(--r-lg);
+  color: #fff;
+  background: var(--c, var(--red));
+  box-shadow: 0 7px 0 rgba(0, 0, 0, .18);
+  transition: transform .3s var(--bounce);
+}
+
+/* Rê chuột: nhích lên + nghiêng. */
+.adm-stat:hover {
+  transform: translateY(-5px) rotate(-1deg);
+}
+
+/* Vòng tròn trắng mờ trang trí. */
+.adm-stat::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+}
+
+/* Icon của thẻ thống kê. */
+.adm-stat .icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: .6rem;
+}
+
+/* Con số lớn. */
+.adm-stat b {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+/* Nhãn thống kê. */
+.adm-stat span {
+  font-weight: 800;
+  opacity: .95;
+}
+
+/* Thẻ 2: xanh dương. */
+.adm-stat:nth-child(2) {
+  --c: var(--blue);
+}
+
+/* Thẻ 3: xanh lá. */
+.adm-stat:nth-child(3) {
+  --c: var(--green);
+}
+
+/* Thẻ 4: vàng đậm. */
+.adm-stat:nth-child(4) {
+  --c: #e0a400;
+}
+
+/* KHUNG TRẮNG viền đen + bóng cứng: chứa bảng dữ liệu, danh sách top… */
+.adm-panel {
+  background: #fff;
+  border-radius: var(--r-lg);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: clamp(14px, 2.2vw, 24px);
+  min-width: 0;
+}
+
+/* Tiêu đề khung. */
+.adm-panel h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+/* Bố cục 2 cột ở Tổng quan (Top games | Review mới). Về 1 cột ở ≤ 1100px. */
+.adm-two {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+/* Thanh công cụ phía trên bảng: ô tìm kiếm + số kết quả + nút "Thêm …". */
+.adm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+/* Ô tìm kiếm trong thanh công cụ. */
+.adm-bar .input-icon {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+/* Chữ "N kết quả". */
+.adm-bar .meta {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+/* Danh sách "Games điểm cao nhất". */
+.top-list {
+  display: grid;
+  gap: .7rem;
+}
+
+/* Một dòng: thứ hạng – ảnh nhỏ – tên – điểm. */
+.top-item {
+  display: grid;
+  grid-template-columns: 34px 46px 1fr auto;
+  gap: .8rem;
+  align-items: center;
+}
+
+/* Số thứ hạng đỏ. */
+.top-item > b {
+  font-family: var(--f-display);
+  font-size: 1.4rem;
+  color: var(--red);
+  text-align: center;
+}
+
+/* Ảnh nhỏ của game. */
+.top-item .thumb {
+  width: 46px;
+  height: 46px;
+}
+
+/* Tên game. */
+.top-item strong {
+  display: block;
+  line-height: 1.2;
+}
+
+/* Tên hãng. */
+.top-item small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Danh sách "Review mới nhất". */
+.mini-list {
+  display: grid;
+  gap: .7rem;
+}
+
+/* Một review rút gọn. */
+.mini-item {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+  padding: .8rem;
+  border-radius: 16px;
+  background: var(--bg-soft);
+}
+
+/* Cột chữ của review rút gọn. */
+.mini-item div {
+  min-width: 0;
+}
+
+/* Tiêu đề review. */
+.mini-item strong {
+  display: block;
+  line-height: 1.25;
+}
+
+/* Người viết, game, điểm. */
+.mini-item small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Khung bọc bảng: cho cuộn ngang nếu bảng rộng hơn màn hình. */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 -.2rem;
+  padding: 0 .2rem;
+}
+
+/*
+ * BẢNG DỮ LIỆU (Games, Hãng, Review, Người dùng): mỗi hàng là một "thẻ" xám bo góc. Ở ≤ 640px bảng
+ * chuyển thành danh sách thẻ.
+ */
+.tbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  min-width: 640px;
+}
+
+/* Tiêu đề cột (chữ in hoa nhỏ). */
+.tbl th {
+  text-align: left;
+  padding: .4rem .9rem;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Ô dữ liệu nền xám nhạt. */
+.tbl td {
+  padding: .7rem .9rem;
+  background: var(--bg-soft);
+  vertical-align: middle;
+}
+
+/* Ô đầu hàng: bo tròn góc trái. */
+.tbl td:first-child {
+  border-radius: 16px 0 0 16px;
+}
+
+/* Ô cuối hàng (nút thao tác): bo tròn góc phải. */
+.tbl td:last-child {
+  border-radius: 0 16px 16px 0;
+}
+
+/* Một hàng dữ liệu. */
+.tbl tbody tr {
+  transition: transform .2s var(--ease);
+}
+
+/* Rê chuột hàng: dịch sang phải. */
+.tbl tbody tr:hover {
+  transform: translateX(4px);
+}
+
+/* Rê chuột hàng: nền đỏ nhạt. */
+.tbl tbody tr:hover td {
+  background: var(--red-soft);
+}
+
+/* Ô "ảnh nhỏ + tên + mã". */
+.tbl .cell-title {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-width: 200px;
+}
+
+/* Tên bản ghi. */
+.tbl .cell-title strong {
+  line-height: 1.25;
+}
+
+/* Mã bản ghi (G001, NPT01…). */
+.tbl .cell-title small {
+  display: block;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Không cho xuống dòng (ngày tháng). */
+.tbl .nowrap {
+  white-space: nowrap;
+}
+
+/* Cắt chữ dài bằng "…" (mô tả, email). */
+.tbl .clip {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+/* Ảnh vuông nhỏ trong bảng (dùng chung kiểu .ph). */
+.thumb {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 rgba(22, 22, 29, .14);
+}
+
+/* Cỡ chữ cái khi chưa có ảnh. */
+.thumb::before {
+  font-size: 1.4rem;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .14);
+}
+
+/* Bỏ lớp chấm bi cho ảnh nhỏ. */
+.thumb::after {
+  display: none;
+}
+
+/* Logo hãng: hiện đủ, nền trắng. */
+.thumb--logo img {
+  object-fit: contain;
+  background: #fff;
+  padding: 5px;
+}
+
+/* Nhóm nút thao tác cuối hàng (xem / sửa / xóa). */
+.row-actions {
+  display: flex;
+  gap: .4rem;
+  justify-content: flex-end;
+}
+
+/* Nút vuông bo góc nhỏ: icon thao tác. */
+.act {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--ink-2);
+  box-shadow: 0 3px 0 #d6d6e0;
+  transition: transform .2s var(--bounce), background .2s, color .2s;
+}
+
+/* Rê chuột: nhích lên. */
+.act:hover {
+  transform: translateY(-3px);
+}
+
+/* Nút xem: xanh dương khi rê chuột. */
+.act--view:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* Nút sửa: vàng khi rê chuột. */
+.act--edit:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* Nút xóa: đỏ khi rê chuột. */
+.act--del:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+/* Kích thước icon thao tác. */
+.act .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/*
+ * Chân bảng: "Trang x / y" + nút phân trang. Mỗi trang hiện PER_PAGE (8) dòng (sửa trong
+ * admin.js).
+ */
+.adm-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+  margin-top: .6rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+/* Bỏ lề của nhóm nút phân trang. */
+.adm-pager .pagination {
+  margin: 0;
+}
+
+/* Nút phân trang cỡ nhỏ trong admin. */
+.adm-pager .pagination button {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: .95rem;
+}
+
+/* Ô nhập nhiều dòng trong popup form. */
+.form-modal .field textarea {
+  min-height: 100px;
+}
+
+/* Hộp gợi ý trong popup (dự phòng). */
+.form-modal .hint-box {
+  padding: .7rem 1rem;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  font-size: .86rem;
+  color: var(--ink-2);
+}
+
+/* Đoạn mã minh họa trong gợi ý. */
+.form-modal code {
+  background: #fff;
+  padding: .05rem .4rem;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+/* Popup "Chi tiết đánh giá": danh sách thông tin. */
+.detail-grid {
+  display: grid;
+  gap: .9rem;
+}
+
+/* Tên trường (chữ in hoa nhỏ). */
+.detail-grid dt {
+  font-weight: 800;
+  color: var(--muted);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* Giá trị trường. */
+.detail-grid dd {
+  margin: 0 0 .2rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* Hộp ghi chú vàng nhạt viền đứt (Tổng quan: nhắc LocalStorage + nút khôi phục). */
+.adm-note {
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  background: #fff8d6;
+  border: 3px dashed var(--yellow-d);
+  font-weight: 700;
+}
+
+/* Thẻ thống kê thứ 5 (Người dùng) màu tím để khác 4 thẻ còn lại. Thẻ thứ 4 (Lượt đặt trước) đã có màu riêng ở trên. */
+.adm-stat:nth-child(5) {
+  --c: var(--purple);
+}
