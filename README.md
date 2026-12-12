@@ -13,7 +13,7 @@ Nếu dùng VS Code, có thể mở bằng tiện ích *Live Server* cho tiện.
 |---|---|---|
 | Admin | `admin` | `admin123` |
 | Người dùng | `user` | `user123` |
-| Người dùng | `linhpham`, `huynguyen`, `tuanminh` | `123456` |
+| Người dùng | `quanganh`, `kien`, `andoan` | `123456` |
 
 ## Cấu trúc thư mục
 ```
